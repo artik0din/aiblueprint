@@ -4,7 +4,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setupCommand } from "../src/commands/setup";
 
 // Mock dependencies
-vi.mock("inquirer");
+// Explicit factory: inquirer v13's default export must expose a mocked
+// `prompt` deterministically. Auto-mock under vitest v4 with isolate:false
+// can leave `prompt` undefined when module state leaks across files.
+vi.mock("inquirer", () => ({
+  default: { prompt: vi.fn() },
+}));
 vi.mock("fs-extra");
 vi.mock("child_process");
 
