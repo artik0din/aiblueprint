@@ -10,7 +10,11 @@ import {
   type ToolType,
 } from "../src/commands/setup/symlinks";
 
-vi.mock("inquirer");
+// Explicit factory: see tests/setup.test.ts for rationale (inquirer v13 +
+// vitest v4 auto-mock can leave `prompt` undefined under isolate:false).
+vi.mock("inquirer", () => ({
+  default: { prompt: vi.fn() },
+}));
 vi.mock("fs-extra");
 
 const mockExit = vi.fn();
