@@ -29,17 +29,24 @@
   },
   "devDependencies": {
     "@inquirer/testing": "^3.3.6",
-    "@release-it/conventional-changelog": "^10.0.6",
+    "@release-it/conventional-changelog": "^11.0.0",
     "@types/bun": "latest",
     "@types/fs-extra": "^11.0.4",
     "@types/inquirer": "^9.0.9",
     "@types/node": "^20.19.41",
     "@vitest/ui": "^4.1.7",
-    "release-it": "^19.2.4",
+    "release-it": "^20.0.1",
     "vitest": "^4.1.7"
   },
   "peerDependencies": {
     "typescript": "^5.9.2"
+  },
+  "overrides": {
+    "handlebars": "^4.7.9",
+    "defu": "^6.1.7",
+    "ip-address": "^10.2.0",
+    "basic-ftp": "^6.0.1",
+    "picomatch": "^4.0.4"
   },
   "files": [
     "dist",
